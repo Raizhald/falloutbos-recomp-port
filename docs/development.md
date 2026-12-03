@@ -61,11 +61,14 @@ install. After installing anything, open a new terminal so PATH picks it up.
 4. Build:
 
    ```bash
-   cmake -S . -B build-msvc -A x64 -DXBOXRECOMP_DIR=deps/xboxrecomp
+   cmake -S . -B build-msvc -G "Visual Studio 17 2022" -A x64 -DXBOXRECOMP_DIR=deps/xboxrecomp
    cmake --build build-msvc --config Release
    ```
 
-   The executable lands in `bin/fbos.exe`.
+   Use the generator for your Visual Studio (`"Visual Studio 18 2026"` needs
+   CMake 4.2+, 2022 needs 3.21+). Without `-G`, an older CMake that does not
+   know your Visual Studio falls back to NMake, which fails with
+   `CMAKE_C_COMPILER not set`. The executable lands in `bin/fbos.exe`.
 
 5. Run from the repo root (it reads `game/default.xbe`), or use `Play.cmd`:
 
