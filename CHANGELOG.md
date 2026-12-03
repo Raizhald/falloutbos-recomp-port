@@ -5,6 +5,12 @@ Changelog](https://keepachangelog.com/en/1.1.0/); versions follow SemVer.
 
 ## [Unreleased]
 
+### Fixed
+- `Setup.cmd` picks the CMake generator for the installed Visual Studio
+  (2019/2022/2026) and checks the CMake version, offering to update it.
+  An old CMake fell back to NMake and stopped with "CMAKE_C_COMPILER not
+  set" (#1). A `build-msvc` left from another generator is rebuilt.
+
 ### Added (player-facing, November 2026)
 - One-click `Setup.cmd` (also takes an unpacked game folder, makes desktop
   shortcuts) and `Update.cmd`; `Settings.cmd` options window.
